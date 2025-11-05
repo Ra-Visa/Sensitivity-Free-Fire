@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Pro Sensitivity </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Battambang', 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            color: white;
+            font-weight: bold;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: bold;
+        }
+
+        .khmer-text {
+            font-family: 'Battambang', cursive;
+            font-weight: bold;
+        }
+
+        .max-badge {
+            background: linear-gradient(45deg, #ff0000, #ff6b6b);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            display: inline-block;
+            margin-top: 10px;
+            border: 3px solid white;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .generator-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .generate-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255,107,107,0.5);
+            font-weight: bold;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255,107,107,0.7);
+        }
+
+        .sensitivity-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            border: 3px solid #ffeb3b;
+            display: none;
+        }
+
+        .sensitivity-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            margin: 8px 0;
+            padding: 12px 15px;
+            border-radius: 10px;
+        }
+
+        .sensitivity-item:last-child {
+            border-bottom: none;
+        }
+
+        .sensitivity-name {
+            font-weight: bold;
+            color: white;
+            font-size: 1.1em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .sensitivity-value {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            min-width: 70px;
+            text-align: center;
+            font-size: 1.1em;
+            box-shadow: 0 3px 10px rgba(255,107,107,0.3);
+        }
+
+        .high-value {
+            background: linear-gradient(45deg, #ff0000, #ffeb3b);
+            animation: valueGlow 1.5s infinite;
+        }
+
+        @keyframes valueGlow {
+            0% { box-shadow: 0 0 5px #ff0000; }
+            50% { box-shadow: 0 0 15px #ffeb3b; }
+            100% { box-shadow: 0 0 5px #ff0000; }
+        }
+
+        .copy-btn {
+            background: linear-gradient(45deg, #00c853, #00e676);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(0,200,83,0.4);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,200,83,0.6);
+        }
+
+        .copy-success {
+            background: linear-gradient(45deg, #ff9800, #ff5722) !important;
+        }
+
+        .manual-copy-box {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            color: white;
+            text-align: left;
+        }
+
+        .manual-copy-box textarea {
+            width: 100%;
+            height: 120px;
+            background: rgba(0,0,0,0.3);
+            border: 2px solid #ffeb3b;
+            border-radius: 8px;
+            padding: 10px;
+            color: white;
+            font-family: monospace;
+            resize: none;
+        }
+
+        .manual-copy-btn {
+            background: linear-gradient(45deg, #2196f3, #21cbf3);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #ffeb3b;
+            color: white;
+        }
+
+        .feature-card h3 {
+            color: #ffeb3b;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .feature-card p {
+            color: #e0e0e0;
+            font-size: 0.95em;
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .preset-btn {
+            background: #34495e;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            font-weight: bold;
+        }
+        
+        .preset-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .preset-btn.aggressive {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        }
+        
+        .preset-btn.balanced {
+            background: linear-gradient(45deg, #00bcd4, #2196f3);
+        }
+        
+        .preset-btn.sniper {
+            background: linear-gradient(45deg, #9c27b0, #e91e63);
+        }
+
+        .info-box {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            border: 3px solid #ffeb3b;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .info-box h4 {
+            color: #ffeb3b;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+        }
+
+        .stat-card .number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ffeb3b;
+        }
+
+        .range-info {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .preset-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .preset-btn {
+                width: 250px;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ Free Fire Pro Sensitivity</h1>
+            <p class="khmer-text">កម្រិត Sensitivity សម្រាប់អ្នកលេងបាញ់ក្បាល</p>
+            <div class="max-badge">Create By Za Modx</div>
+        </div>
+        
+        <div class="content">
+            <div class="info-box">
+                <h4 class="khmer-text">ℹ️ ព័ត៌មាន</h4>
+                <p class="khmer-text">កម្រិត sensitivity ត្រូវបានកំណត់ពី 100 ដល់ 200</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="number">100-200</div>
+                    <div class="khmer-text">ដែនកំណត់</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">MAX 200</div>
+                    <div class="khmer-text">កម្រិតខ្ពស់បំផុត</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">⚡</div>
+                    <div class="khmer-text">ល្បឿនល្អ</div>
+                </div>
+            </div>
+
+            <div class="generator-section">
+                <button class="generate-btn" onclick="generateSensitivity()">
+                    🚀 បង្កើត Sensitivity
+                </button>
+                
+                <div class="preset-buttons">
+                    <button class="preset-btn aggressive" onclick="generatePreset('aggressive')">
+                        🔥 ក្បាលរហ័ស
+                    </button>
+                    <button class="preset-btn balanced" onclick="generatePreset('balanced')">
+                        ⚖️ សម្រុះសម្រួល
+                    </button>
+                    <button class="preset-btn sniper" onclick="generatePreset('sniper')">
+                        🎯 សន្ទុះ
+                    </button>
+                </div>
+                
+                <div id="sensitivityResult" class="sensitivity-display">
+                    <h3 class="khmer-text" style="color: #ffeb3b; text-align: center; margin-bottom: 20px;">🎮 កម្រិត Sensitivity របស់អ្នក</h3>
+                    <div class="range-info">
+                        <span class="khmer-text">កម្រិតទាំងអស់នៅក្នុងដែនកំណត់ 100-200</span>
+                    </div>
+                    <div id="sensitivityList"></div>
+                    <button class="copy-btn" onclick="copySettings()">📋 ចម្លង</button>
+                    
+                    <!-- Manual Copy Section -->
+                    <div class="manual-copy-box">
+                        <h4 class="khmer-text" style="color: #ffeb3b; text-align: center;">📝 ចម្លងដោយដៃ (ប្រសិនបើ Auto មិនដំណើរការ)</h4>
+                        <textarea id="manualCopyText" readonly></textarea>
+                        <button class="manual-copy-btn" onclick="manualCopy()">📋 ចម្លង</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3 class="khmer-text">⚡ ល្បឿនល្អ</h3>
+                    <p class="khmer-text">បត់បែនលឿនសម្រាប់ Close Combat</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="khmer-text">🎯 តម្រៀបខ្ពស់</h3>
+                    <p class="khmer-text">ជំនួយការបាញ់ដ៏ត្រឹមត្រូវ</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="khmer-text">🛡️ មិនរញ្ជួយ</h3>
+                    <p class="khmer-text">ការគ្រប់គ្រងមិនរញ្ជួយ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateSensitivity() {
+            const sensitivityTypes = [
+                { name: "General", min: 100, max: 200 },
+                { name: "Red Dot", min: 120, max: 200 },
+                { name: "2x Scope", min: 100, max: 180 },
+                { name: "4x Scope", min: 90, max: 170 },
+                { name: "AWM Scope", min: 80, max: 160 },
+                { name: "Free Look", min: 130, max: 200 }
+            ];
+
+            let html = '';
+            let settingsText = '🎯 Free Fire Pro Sensitivity Settings\n\n';
+            
+            sensitivityTypes.forEach(type => {
+                const value = Math.floor(Math.random() * (type.max - type.min + 1)) + type.min;
+                const isHighValue = value > 170;
+                
+                html += `
+                    <div class="sensitivity-item">
+                        <span class="sensitivity-name khmer-text">${type.name}</span>
+                        <span class="sensitivity-value ${isHighValue ? 'high-value' : ''}">${value}</span>
+                    </div>
+                `;
+                
+                settingsText += `${type.name}: ${value}\n`;
+            });
+
+            settingsText += '\nGenerated by Za Modx\nTG:@Zero_Eror007';
+            
+            document.getElementById('sensitivityList').innerHTML = html;
+            document.getElementById('manualCopyText').value = settingsText;
+            document.getElementById('sensitivityResult').style.display = 'block';
+            
+            // Smooth scroll to results
+            document.getElementById('sensitivityResult').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        function generatePreset(type) {
+            const presets = {
+                aggressive: {
+                    General: { min: 150, max: 200 },
+                    RedDot: { min: 160, max: 200 },
+                    "2xScope": { min: 140, max: 190 },
+                    "4xScope": { min: 130, max: 180 },
+                    AWMScope: { min: 120, max: 170 },
+                    FreeLook: { min: 170, max: 200 }
+                },
+                balanced: {
+                    General: { min: 120, max: 180 },
+                    RedDot: { min: 130, max: 190 },
+                    "2xScope": { min: 110, max: 170 },
+                    "4xScope": { min: 100, max: 160 },
+                    AWMScope: { min: 90, max: 150 },
+                    FreeLook: { min: 140, max: 200 }
+                },
+                sniper: {
+                    General: { min: 100, max: 150 },
+                    RedDot: { min: 110, max: 160 },
+                    "2xScope": { min: 120, max: 170 },
+                    "4xScope": { min: 130, max: 180 },
+                    AWMScope: { min: 140, max: 200 },
+                    FreeLook: { min: 100, max: 150 }
+                }
+            };
+
+            const preset = presets[type];
+            let html = '';
+            let settingsText = '🎯 Free Fire Pro Sensitivity Settings\n\n';
+            
+            for (const [name, range] of Object.entries(preset)) {
+                const value = Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
+                const displayName = name.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+                const isHighValue = value > 170;
+                
+                html += `
+                    <div class="sensitivity-item">
+                        <span class="sensitivity-name khmer-text">${displayName}</span>
+                        <span class="sensitivity-value ${isHighValue ? 'high-value' : ''}">${value}</span>
+                    </div>
+                `;
+                
+                settingsText += `${displayName}: ${value}\n`;
+            }
+
+            settingsText += '\nGenerated by Za Modx\nTG:@Zero_Eror007';
+            
+            document.getElementById('sensitivityList').innerHTML = html;
+            document.getElementById('manualCopyText').value = settingsText;
+            document.getElementById('sensitivityResult').style.display = 'block';
+        }
+
+        function copySettings() {
+            const text = document.getElementById('manualCopyText').value;
+            
+            // Try modern clipboard API first
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopySuccess();
+                }).catch(err => {
+                    // If modern API fails, try fallback
+                    fallbackCopyText(text);
+                });
+            } else {
+                // Use fallback for older browsers
+                fallbackCopyText(text);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showCopySuccess();
+            } catch (err) {
+                showCopyError();
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        function manualCopy() {
+            const textArea = document.getElementById('manualCopyText');
+            textArea.select();
+            textArea.setSelectionRange(0, 99999); // For mobile devices
+            
+            try {
+                document.execCommand('copy');
+                showCopySuccess();
+            } catch (err) {
+                showCopyError();
+            }
+        }
+
+        function showCopySuccess() {
+            const btn = document.querySelector('.copy-btn');
+            const originalText = btn.textContent;
+            btn.textContent = '✅ ចម្លងរួច!';
+            btn.classList.add('copy-success');
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.classList.remove('copy-success');
+            }, 2000);
+        }
+
+        function showCopyError() {
+            const btn = document.querySelector('.copy-btn');
+            const originalText = btn.textContent;
+            btn.textContent = '❌ ចម្លងមិនបាន!';
+            btn.style.background = 'linear-gradient(45deg, #f44336, #d32f2f)';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = 'linear-gradient(45deg, #00c853, #00e676)';
+            }, 2000);
+            
+            alert('សូមចម្លងដោយដៃពីវាលអត្ថបទខាងលើ');
+        }
+
+        // Generate initial sensitivity on page load
+        window.onload = generateSensitivity;
+    </script>
+</body>
+</html>
